@@ -346,7 +346,7 @@ if __name__=='__main__':
 
     data_dir      = "/home/mathieu/work/proj/hyperspectral/artdeco_boa2toa/data/" 
     file_path_opt = data_dir+"opt/opt_cams_49r1.h5"
-    dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/"
+    dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/training/"
 
     nstr = 8
     nmat = 1
@@ -409,8 +409,8 @@ if __name__=='__main__':
         "aot"   : np.array([0.0,   0.8 ]),
     }
 
-    nthread            = 1200
-    nsample_per_thread = 10
+    nthread            = 12000
+    nsample_per_thread = 20
     
     params    = []
     for isamp in range(nthread):        
