@@ -5,7 +5,8 @@ import xarray as xr
 if __name__=='__main__':
 
     # dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/like_sos/"
-    dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/full_surf_refl/"
+    # dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/full_surf_refl/"
+    dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/extended_lut/"
 
     ds = xr.open_mfdataset(
         dir_out+"lut_get_surfrefl_*.nc",
