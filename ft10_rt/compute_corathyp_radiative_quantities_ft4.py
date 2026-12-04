@@ -193,21 +193,27 @@ def get_single_spectrum(nstr, nmat, rho_s, bandlist, aot_, aer_frac, hum, wv, Ps
             "so2":0.000134973
             }
 
-    ptcle_def = [ 
-        {"file_path":file_path_opt,  "name":"cams_49r1_bc"           , "tau":aot_*aer_frac["cams_49r1_bc"          ], "alt_distrib":"sh", "z":2.0, "humidity":0.0},
-        {"file_path":file_path_opt,  "name":"cams_49r1_dust1"        , "tau":aot_*aer_frac["cams_49r1_dust1"       ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_dust2"        , "tau":aot_*aer_frac["cams_49r1_dust2"       ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_dust3"        , "tau":aot_*aer_frac["cams_49r1_dust3"       ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_nitrate_c"    , "tau":aot_*aer_frac["cams_49r1_nitrate_c"   ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_nitrate_f"    , "tau":aot_*aer_frac["cams_49r1_nitrate_f"   ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_om"           , "tau":aot_*aer_frac["cams_49r1_om"          ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_seasalt1"     , "tau":aot_*aer_frac["cams_49r1_seasalt1"    ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_seasalt2"     , "tau":aot_*aer_frac["cams_49r1_seasalt2"    ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_seasalt3"     , "tau":aot_*aer_frac["cams_49r1_seasalt3"    ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_soa_anthropo" , "tau":aot_*aer_frac["cams_49r1_soa_anthropo"], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_soa_bio"      , "tau":aot_*aer_frac["cams_49r1_soa_bio"     ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        {"file_path":file_path_opt,  "name":"cams_49r1_sulfate"      , "tau":aot_*aer_frac["cams_49r1_sulfate"     ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
-        ]
+    if "cams" in file_path_opt:
+        ptcle_def = [ 
+            {"file_path":file_path_opt,  "name":"cams_49r1_bc"           , "tau":aot_*aer_frac["cams_49r1_bc"          ], "alt_distrib":"sh", "z":2.0, "humidity":0.0},
+            {"file_path":file_path_opt,  "name":"cams_49r1_dust1"        , "tau":aot_*aer_frac["cams_49r1_dust1"       ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_dust2"        , "tau":aot_*aer_frac["cams_49r1_dust2"       ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_dust3"        , "tau":aot_*aer_frac["cams_49r1_dust3"       ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_nitrate_c"    , "tau":aot_*aer_frac["cams_49r1_nitrate_c"   ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_nitrate_f"    , "tau":aot_*aer_frac["cams_49r1_nitrate_f"   ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_om"           , "tau":aot_*aer_frac["cams_49r1_om"          ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_seasalt1"     , "tau":aot_*aer_frac["cams_49r1_seasalt1"    ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_seasalt2"     , "tau":aot_*aer_frac["cams_49r1_seasalt2"    ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_seasalt3"     , "tau":aot_*aer_frac["cams_49r1_seasalt3"    ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_soa_anthropo" , "tau":aot_*aer_frac["cams_49r1_soa_anthropo"], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_soa_bio"      , "tau":aot_*aer_frac["cams_49r1_soa_bio"     ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            {"file_path":file_path_opt,  "name":"cams_49r1_sulfate"      , "tau":aot_*aer_frac["cams_49r1_sulfate"     ], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            ]
+    elif "opac" in file_path_opt:
+        ptcle_def = [ 
+            {"file_path":file_path_opt,  "name":  list(aer_frac.keys())[0]         , "tau":aot_*aer_frac[list(aer_frac.keys())[0]], "alt_distrib":"sh", "z":2.0, "humidity":hum},
+            ]
+
 
     geom = {
         "sza":np.array([sza_in]),

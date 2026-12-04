@@ -6,7 +6,7 @@ import xarray as xr
 
 if __name__=='__main__':
 
-    dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/training/"
+    dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/bangkok/training/"
 
     splittting={
         "train":0.8,

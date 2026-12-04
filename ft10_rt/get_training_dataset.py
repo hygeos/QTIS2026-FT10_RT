@@ -346,38 +346,110 @@ if __name__=='__main__':
 
     data_dir      = "/home/mathieu/work/proj/hyperspectral/artdeco_boa2toa/data/" 
     file_path_opt = data_dir+"opt/opt_cams_49r1.h5"
-    dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/training/"
+    
+    #########################################
+    #               LACRAU
+    #########################################
+
+    # dir_out       = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/lacrau/training/"
+
+    # nstr = 8
+    # nmat = 1
+
+    # aer_frac = {
+    #     "cams_49r1_bc"           : 0.24376873456276318,
+    #     "cams_49r1_dust1"        : 0.007365748077763869,
+    #     "cams_49r1_dust2"        : 0.0060878120715039735,
+    #     "cams_49r1_dust3"        : 0.046034208438718555,
+    #     "cams_49r1_nitrate_c"    : 0.0814442717014435,
+    #     "cams_49r1_nitrate_f"    : 0.0814442717014435,
+    #     "cams_49r1_om"           : 0.21324238441177185,
+    #     "cams_49r1_seasalt1"     : 0.016501832601480255,
+    #     "cams_49r1_seasalt2"     : 0.044281550551846495,
+    #     "cams_49r1_seasalt3"     : 0.044281550551846495,
+    #     "cams_49r1_soa_anthropo" : 0.03940209574914539,
+    #     "cams_49r1_soa_bio"      : 0.03940209574914539,
+    #     "cams_49r1_sulfate"      : 0.13674344383112755,
+    # }
+    # sum_frac = 0.0
+    # for kk,vv in aer_frac.items():
+    #     sum_frac += vv
+    # if np.round(sum_frac, decimals=10) != 1.0:
+    #     print(" Sum of aer fractions different of = %12.6f"%sum_frac)
+    #     exit()
+        
+    # hum = 90.0
+
+    # o3    = 261.8  # DU
+    # co2   = 410.   # ppmv
+    # ch4   = 1.4    # ppmv
+
+    # ################################################
+    # #            LUT GET surf refl.
+
+    # bandlist = np.array([  1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,
+    #     14,  15,  16,  17,  18,  19,  20,  21,  22,  23,  24,  25,  26,
+    #     27,  28,  29,  30,  31,  32,  33,  34,  35,  36,  37,  38,  39,
+    #     40,  41,  42,  43,  44,  45,  46,  47,  48,  49,  50,  51,  52,
+    #     53,  54,  55,  56,  57,  58,  59,  60,  61,  62,  63,  64,  65,
+    #     66,  67,  68,  69,  70,  71,  72,  73,  74,  75,  76,  77,  78,
+    #     79,  80,  81,  82,  83,  84,  85,  86,  87,  88,  89,  90,  91,
+    #     92,  93,  94,  95,  96,  97,  98,  99, 100, 101, 102, 103, 104,
+    #    105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117,
+    #    118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130,
+    #    131, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151,
+    #    152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 171,
+    #    172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184,
+    #    185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197,
+    #    198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210,
+    #    211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223,
+    #    224], dtype=int)
+    
+    # ranges={
+    #     "vza"   : np.array([0.0,   25.0]),
+    #     "raa"   : np.array([0.0,   180.0]),
+    #     "sza"   : np.array([0.0,   67.0] ),
+    #     "Psurf" : np.array([950.0, 1058.0]),
+    #     "wv"    : np.array([0.01,  6.  ]),
+    #     "aot"   : np.array([0.0,   0.8 ]),
+    # }
+
+    #########################################
+    #               BANGKOK
+    #########################################
+
+    dir_out = "/mnt/ceph/proj/hyperspectral/artdeco_corathyp_lut/bangkok/training/"
 
     nstr = 8
     nmat = 1
 
     aer_frac = {
-        "cams_49r1_bc"           : 0.24376873456276318,
-        "cams_49r1_dust1"        : 0.007365748077763869,
-        "cams_49r1_dust2"        : 0.0060878120715039735,
-        "cams_49r1_dust3"        : 0.046034208438718555,
-        "cams_49r1_nitrate_c"    : 0.0814442717014435,
-        "cams_49r1_nitrate_f"    : 0.0814442717014435,
-        "cams_49r1_om"           : 0.21324238441177185,
-        "cams_49r1_seasalt1"     : 0.016501832601480255,
-        "cams_49r1_seasalt2"     : 0.044281550551846495,
-        "cams_49r1_seasalt3"     : 0.044281550551846495,
-        "cams_49r1_soa_anthropo" : 0.03940209574914539,
-        "cams_49r1_soa_bio"      : 0.03940209574914539,
-        "cams_49r1_sulfate"      : 0.13674344383112755,
+        "cams_49r1_bc"           : 0.11630016314520196,
+        "cams_49r1_dust1"        : 0.001956018,
+        "cams_49r1_dust2"        : 0.001956018,
+        "cams_49r1_dust3"        : 0.,
+        "cams_49r1_nitrate_c"    : 0.065449127+0.034289395526194984/2.0,
+        "cams_49r1_nitrate_f"    : 0.065449127+0.034289395526194984/2.0,
+        "cams_49r1_om"           : 0.4287915572723585,
+        "cams_49r1_seasalt1"     : 0.00021706,
+        "cams_49r1_seasalt2"     : 0.00021706,
+        "cams_49r1_seasalt3"     : 0.0018620653744007467,
+        "cams_49r1_soa_anthropo" : 0.,
+        "cams_49r1_soa_bio"      : 0.,
+        "cams_49r1_sulfate"      : 0.28351240864693583,
     }
     sum_frac = 0.0
     for kk,vv in aer_frac.items():
         sum_frac += vv
     if np.round(sum_frac, decimals=10) != 1.0:
-        print(" Sum of aer fractions different of = %12.6f"%sum_frac)
+        print(" Sum of aer fractions different of = %12.10f"%sum_frac)
         exit()
-        
+
     hum = 90.0
 
-    o3    = 261.8  # DU
-    co2   = 410.   # ppmv
-    ch4   = 1.4    # ppmv
+    o3    = 257.4   # DU
+    co2   = 410.0   # ppmv
+    ch4   = 1.9     # ppmv
 
     ################################################
     #            LUT GET surf refl.
@@ -401,13 +473,20 @@ if __name__=='__main__':
        224], dtype=int)
     
     ranges={
-        "vza"   : np.array([0.0,   25.0]),
+        "vza"   : np.array([0.0,   35.0]),
         "raa"   : np.array([0.0,   180.0]),
-        "sza"   : np.array([0.0,   67.0] ),
+        "sza"   : np.array([0.0,   80.0] ),
         "Psurf" : np.array([950.0, 1058.0]),
         "wv"    : np.array([0.01,  6.  ]),
-        "aot"   : np.array([0.0,   0.8 ]),
+        "aot"   : np.array([0.0,   1.0 ]),
     }
+
+
+
+
+
+
+
 
     nthread            = 12000
     nsample_per_thread = 20
@@ -420,7 +499,7 @@ if __name__=='__main__':
     if len(params) > 0:
         print("      Number of compute_refl() call is", len(params))
         if runlib_method == 'condor':
-            pool = Pool(log='/tmp/runlib_log/hyperspectral', progressbar=True)   
+            pool = Pool(log='/tmp/runlib_log/hyperspectral', progressbar=True, memory = 3000)   
         if runlib_method in ['condor','qsub']:
             it = pool.imap_unordered(compute_sample, *zip(*params))
         else:
